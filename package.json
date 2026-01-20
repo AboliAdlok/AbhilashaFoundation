@@ -1,0 +1,37 @@
+{
+  "name": "Abhilasha Foundation",
+  "version": "1.0.0",
+  "description": "A modern NGO/Charity website built with Django, HTML5, CSS3, and JavaScript",
+  "author": "Abhilasha Foundation Team",
+  "license": "MIT",
+  "keywords": [
+    "ngo",
+    "charity",
+    "foundation",
+    "django",
+    "responsive",
+    "animations"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abhilasha-foundation/website.git"
+  },
+  "python": "3.8+",
+  "databases": ["MySQL"],
+  "features": [
+    "Responsive Design",
+    "Animations",
+    "Donation System",
+    "Volunteer Management",
+    "Event Management",
+    "Admin Dashboard",
+    "Mobile Optimized"
+  ],
+  "pages": [
+    "Home",
+    "About",
+    "Events",
+    "Volunteers",
+    "Donations"
+  ]
+}

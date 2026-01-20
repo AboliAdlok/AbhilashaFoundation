@@ -1,0 +1,252 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Abhilasha Foundation - Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h2 class="slide-in">Welcome to Abhilasha Foundation</h2>
+        <p class="fade-in-up">Making a Positive Impact in Our Community</p>
+        <div class="hero-buttons">
+            <a href="{% url 'volunteers' %}" class="btn btn-primary scale-hover">Join as Volunteer</a>
+            <a href="#donate" class="btn btn-secondary scale-hover">Make a Donation</a>
+        </div>
+    </div>
+    <div class="hero-overlay"></div>
+</section>
+
+<!-- Mission & Vision Section -->
+<section class="mission-vision">
+    <div class="container">
+        <h2 class="section-title">Our Mission & Vision</h2>
+        
+        <div class="mission-vision-grid">
+            <!-- Missions -->
+            {% for mission in missions %}
+            <div class="mission-card tile-hover">
+                <div class="card-icon">🎯</div>
+                <h3 class="card-title">{{ mission.title }}</h3>
+                <p class="card-description">{{ mission.description|truncatewords:20 }}</p>
+            </div>
+            {% empty %}
+            <div class="mission-card tile-hover">
+                <div class="card-icon">❤️</div>
+                <h3 class="card-title">Community Support</h3>
+                <p class="card-description">Provide comprehensive support to underprivileged communities through education, healthcare, and social welfare programs.</p>
+            </div>
+            <div class="mission-card tile-hover">
+                <div class="card-icon">🌱</div>
+                <h3 class="card-title">Sustainable Development</h3>
+                <p class="card-description">Create sustainable solutions that empower individuals and promote long-term development in society.</p>
+            </div>
+            <div class="mission-card tile-hover">
+                <div class="card-icon">🤝</div>
+                <h3 class="card-title">Voluntary Action</h3>
+                <p class="card-description">Engage volunteers from all walks of life to contribute their skills and time for the greater good.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="vision-grid">
+            <h3 class="subsection-title">Our Vision</h3>
+            {% for vision in visions %}
+            <div class="vision-card slide-left">
+                <h4>{{ vision.title }}</h4>
+                <p>{{ vision.description }}</p>
+            </div>
+            {% empty %}
+            <div class="vision-card slide-left">
+                <h4>Inclusive Society</h4>
+                <p>A society where every individual has equal opportunities for growth and development, regardless of their background or circumstances.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Impact Stats -->
+<section class="impact-stats">
+    <div class="container">
+        <h2 class="section-title">Our Impact</h2>
+        <div class="stats-grid">
+            <div class="stat-card pulse">
+                <div class="stat-number">{{ total_donations }}</div>
+                <div class="stat-label">Total Donations</div>
+            </div>
+            <div class="stat-card pulse">
+                <div class="stat-number">₹{{ total_amount }}</div>
+                <div class="stat-label">Amount Donated</div>
+            </div>
+            <div class="stat-card pulse">
+                <div class="stat-number">{{ volunteers|length }}</div>
+                <div class="stat-label">Active Volunteers</div>
+            </div>
+            <div class="stat-card pulse">
+                <div class="stat-number">{{ events|length }}</div>
+                <div class="stat-label">Events Organized</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Upcoming Events -->
+<section class="events-section">
+    <div class="container">
+        <h2 class="section-title">Upcoming Events</h2>
+        <div class="events-grid">
+            {% for event in events %}
+            <div class="event-card flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        {% if event.image %}
+                        <img src="{{ event.image.url }}" alt="{{ event.title }}" class="event-image">
+                        {% else %}
+                        <div class="event-image-placeholder">📅</div>
+                        {% endif %}
+                        <h3 class="event-title">{{ event.title }}</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>{{ event.description|truncatewords:15 }}</p>
+                        <p class="event-date">📅 {{ event.date|date:"M d, Y" }}</p>
+                        <p class="event-location">📍 {{ event.location }}</p>
+                        <a href="{% url 'event_detail' event.id %}" class="btn btn-small">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="view-all-center">
+            <a href="{% url 'events' %}" class="btn btn-primary">View All Events</a>
+        </div>
+    </div>
+</section>
+
+<!-- Volunteers Spotlight -->
+<section class="volunteers-section">
+    <div class="container">
+        <h2 class="section-title">Our Amazing Volunteers</h2>
+        <div class="volunteers-grid">
+            {% for volunteer in volunteers %}
+            <div class="volunteer-card bounce-in">
+                <div class="volunteer-image">
+                    {% if volunteer.image %}
+                    <img src="{{ volunteer.image.url }}" alt="{{ volunteer.first_name }}">
+                    {% else %}
+                    <div class="volunteer-image-placeholder">👤</div>
+                    {% endif %}
+                </div>
+                <div class="volunteer-info">
+                    <h3 class="volunteer-name">{{ volunteer.first_name }} {{ volunteer.last_name }}</h3>
+                    <p class="volunteer-skill">Skill: {{ volunteer.get_skills_display }}</p>
+                    <p class="volunteer-availability">{{ volunteer.availability }}</p>
+                    <a href="{% url 'volunteer_detail' volunteer.id %}" class="btn btn-small">View Profile</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="view-all-center">
+            <a href="{% url 'volunteers' %}" class="btn btn-primary">Meet All Volunteers</a>
+        </div>
+    </div>
+</section>
+
+<!-- Donation Section -->
+<section class="donation-section" id="donate">
+    <div class="container">
+        <h2 class="section-title">Support Our Cause</h2>
+        <div class="donation-container">
+            <div class="donation-info slide-right">
+                <h3>Your Contribution Matters</h3>
+                <p>Every donation, no matter how small, helps us continue our mission to make a positive impact in the community. Whether you choose a one-time donation or become a monthly supporter, you are making a real difference.</p>
+                <div class="donation-benefits">
+                    <p>✓ Tax Benefits</p>
+                    <p>✓ Regular Updates</p>
+                    <p>✓ Certificate of Appreciation</p>
+                    <p>✓ Community Recognition</p>
+                </div>
+            </div>
+
+            <form class="donation-form slide-left" id="donationForm">
+                <h3>Make a Donation</h3>
+                
+                <div class="form-group">
+                    <label for="donorName">Full Name</label>
+                    <input type="text" id="donorName" name="donor_name" required placeholder="Your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="donorEmail">Email Address</label>
+                    <input type="email" id="donorEmail" name="donor_email" required placeholder="your@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Donation Amount (₹)</label>
+                    <input type="number" id="amount" name="amount" min="1" step="0.01" required placeholder="500">
+                </div>
+
+                <div class="form-group">
+                    <label for="donationType">Donation Type</label>
+                    <select id="donationType" name="donation_type">
+                        <option value="one-time">One-Time</option>
+                        <option value="monthly">Monthly</option>
+                        <option value="annual">Annual</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message (Optional)</label>
+                    <textarea id="message" name="message" placeholder="Your message..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-donate scale-hover">Donate Now</button>
+                <div id="donationMessage" class="message-box"></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-section">
+    <div class="container">
+        <h2 class="cta-title">Be Part of the Change</h2>
+        <p class="cta-subtitle">Join our community of changemakers and volunteers</p>
+        <div class="cta-buttons">
+            <a href="{% url 'volunteers' %}" class="btn btn-primary scale-hover">Become a Volunteer</a>
+            <a href="#donate" class="btn btn-secondary scale-hover">Make a Difference</a>
+        </div>
+    </div>
+</section>
+
+<script>
+$(document).ready(function() {
+    $('#donationForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = {
+            donor_name: $('#donorName').val(),
+            donor_email: $('#donorEmail').val(),
+            amount: $('#amount').val(),
+            donation_type: $('#donationType').val(),
+            message: $('#message').val(),
+        };
+
+        $.ajax({
+            type: 'POST',
+            url: '{% url "submit_donation" %}',
+            data: JSON.stringify(formData),
+            contentType: 'application/json',
+            success: function(response) {
+                $('#donationMessage').html('<p class="success">' + response.message + '</p>').fadeIn();
+                $('#donationForm')[0].reset();
+                setTimeout(() => $('#donationMessage').fadeOut(), 5000);
+            },
+            error: function(error) {
+                $('#donationMessage').html('<p class="error">Error: ' + error.responseJSON.message + '</p>').fadeIn();
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

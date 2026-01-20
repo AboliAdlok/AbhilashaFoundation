@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ volunteer.first_name }} - Abhilasha Foundation{% endblock %}
+
+{% block content %}
+<!-- Volunteer Detail Hero -->
+<section class="detail-hero">
+    {% if volunteer.image %}
+    <img src="{{ volunteer.image.url }}" alt="{{ volunteer.first_name }}" class="detail-image detail-image-avatar">
+    {% else %}
+    <div class="detail-image-placeholder">👤</div>
+    {% endif %}
+</section>
+
+<!-- Volunteer Details -->
+<section class="page-content">
+    <div class="container">
+        <div class="detail-container">
+            <div class="detail-main">
+                <h1 class="detail-title">{{ volunteer.first_name }} {{ volunteer.last_name }}</h1>
+                
+                <div class="volunteer-meta-detail">
+                    <div class="meta-detail-item">
+                        <h3>🎯 Skill</h3>
+                        <p>{{ volunteer.get_skills_display }}</p>
+                    </div>
+                    <div class="meta-detail-item">
+                        <h3>⏰ Availability</h3>
+                        <p>{{ volunteer.availability }}</p>
+                    </div>
+                    <div class="meta-detail-item">
+                        <h3>📧 Email</h3>
+                        <p><a href="mailto:{{ volunteer.email }}">{{ volunteer.email }}</a></p>
+                    </div>
+                    <div class="meta-detail-item">
+                        <h3>📱 Phone</h3>
+                        <p><a href="tel:{{ volunteer.phone }}">{{ volunteer.phone }}</a></p>
+                    </div>
+                </div>
+
+                {% if volunteer.bio %}
+                <div class="volunteer-description-detail">
+                    <h2>About {{ volunteer.first_name }}</h2>
+                    <p>{{ volunteer.bio }}</p>
+                </div>
+                {% endif %}
+
+                <div class="volunteer-actions">
+                    <a href="{% url 'volunteers' %}" class="btn btn-secondary">Back to Volunteers</a>
+                </div>
+            </div>
+
+            <aside class="detail-sidebar">
+                <div class="sidebar-card">
+                    <h3>Profile Information</h3>
+                    <ul>
+                        <li>
+                            <strong>Joined:</strong>
+                            {{ volunteer.joined_date|date:"M d, Y" }}
+                        </li>
+                        <li><strong>Status:</strong> <span class="badge-active">Active</span></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Connect</h3>
+                    <div class="contact-buttons">
+                        <a href="mailto:{{ volunteer.email }}" class="btn btn-small">Send Email</a>
+                        <a href="tel:{{ volunteer.phone }}" class="btn btn-small">Call Now</a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}

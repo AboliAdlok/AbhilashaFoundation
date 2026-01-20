@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ event.title }} - Abhilasha Foundation{% endblock %}
+
+{% block content %}
+<!-- Event Detail Hero -->
+<section class="detail-hero">
+    {% if event.image %}
+    <img src="{{ event.image.url }}" alt="{{ event.title }}" class="detail-image">
+    {% else %}
+    <div class="detail-image-placeholder">📅</div>
+    {% endif %}
+</section>
+
+<!-- Event Details -->
+<section class="page-content">
+    <div class="container">
+        <div class="detail-container">
+            <div class="detail-main">
+                <h1 class="detail-title">{{ event.title }}</h1>
+                
+                <div class="event-meta-detail">
+                    <div class="meta-detail-item">
+                        <h3>📅 Date & Time</h3>
+                        <p>{{ event.date|date:"F d, Y" }}</p>
+                        <p>{{ event.date|time:"g:i A" }}</p>
+                    </div>
+                    <div class="meta-detail-item">
+                        <h3>📍 Location</h3>
+                        <p>{{ event.location }}</p>
+                    </div>
+                    <div class="meta-detail-item">
+                        <h3>👥 Capacity</h3>
+                        <p>{{ event.capacity }} Volunteers Needed</p>
+                    </div>
+                </div>
+
+                <div class="event-description-detail">
+                    <h2>About This Event</h2>
+                    <p>{{ event.description }}</p>
+                </div>
+
+                <div class="event-actions">
+                    <button class="btn btn-primary btn-register" onclick="alert('Registration feature will be added soon!')">Register Now</button>
+                    <a href="{% url 'events' %}" class="btn btn-secondary">Back to Events</a>
+                </div>
+            </div>
+
+            <aside class="detail-sidebar">
+                <div class="sidebar-card">
+                    <h3>Event Information</h3>
+                    <ul>
+                        <li>
+                            <strong>Status:</strong>
+                            {% if event.date > now %}
+                            <span class="badge-upcoming">Upcoming</span>
+                            {% else %}
+                            <span class="badge-past">Completed</span>
+                            {% endif %}
+                        </li>
+                        <li><strong>Posted:</strong> {{ event.created_at|date:"M d, Y" }}</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Share This Event</h3>
+                    <div class="share-buttons">
+                        <a href="#" class="share-btn">Facebook</a>
+                        <a href="#" class="share-btn">Twitter</a>
+                        <a href="#" class="share-btn">Email</a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}

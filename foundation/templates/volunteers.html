@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Volunteers - Abhilasha Foundation{% endblock %}
+
+{% block content %}
+<!-- Volunteers Hero -->
+<section class="page-hero">
+    <div class="hero-content">
+        <h1 class="slide-in">Our Volunteers</h1>
+        <p class="fade-in-up">Meet the amazing people making a difference</p>
+    </div>
+</section>
+
+<!-- Volunteer Form Section -->
+<section class="volunteer-register-section">
+    <div class="container">
+        <h2 class="section-title">Join Our Volunteer Team</h2>
+        <div class="register-container">
+            <form class="volunteer-form slide-left" id="volunteerForm">
+                <h3>Register as a Volunteer</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" name="first_name" required placeholder="John">
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" name="last_name" required placeholder="Doe">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="volEmail">Email Address *</label>
+                    <input type="email" id="volEmail" name="email" required placeholder="john@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+91 9876543210">
+                </div>
+
+                <div class="form-group">
+                    <label for="skills">Skills *</label>
+                    <select id="skills" name="skills" required>
+                        <option value="">Select your primary skill</option>
+                        <option value="teaching">Teaching</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="construction">Construction</option>
+                        <option value="counseling">Counseling</option>
+                        <option value="it">IT & Technology</option>
+                        <option value="management">Management</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="availability">Availability *</label>
+                    <input type="text" id="availability" name="availability" required placeholder="e.g., Weekends, 2-3 hours per week">
+                </div>
+
+                <div class="form-group">
+                    <label for="bio">About You (Optional)</label>
+                    <textarea id="bio" name="bio" placeholder="Tell us about yourself and why you want to volunteer..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-register scale-hover">Register as Volunteer</button>
+                <div id="volunteerMessage" class="message-box"></div>
+            </form>
+
+            <div class="register-benefits slide-right">
+                <h3>Why Volunteer With Us?</h3>
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <span class="benefit-icon">🌟</span>
+                        <div>
+                            <h4>Make an Impact</h4>
+                            <p>Directly contribute to meaningful projects that change lives</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">🤝</span>
+                        <div>
+                            <h4>Build Connections</h4>
+                            <p>Meet like-minded individuals and expand your network</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">📚</span>
+                        <div>
+                            <h4>Gain Experience</h4>
+                            <p>Develop new skills and gain valuable experience</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">🎯</span>
+                        <div>
+                            <h4>Personal Growth</h4>
+                            <p>Grow as an individual and discover your true potential</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Volunteers Grid -->
+<section class="page-content">
+    <div class="container">
+        <h2 class="section-title">Meet Our Volunteers</h2>
+        <div class="volunteers-grid-full">
+            {% for volunteer in volunteers %}
+            <div class="volunteer-card-large bounce-in">
+                <div class="volunteer-header">
+                    {% if volunteer.image %}
+                    <img src="{{ volunteer.image.url }}" alt="{{ volunteer.first_name }}" class="volunteer-avatar">
+                    {% else %}
+                    <div class="volunteer-avatar-placeholder">👤</div>
+                    {% endif %}
+                </div>
+                <div class="volunteer-body">
+                    <h3 class="volunteer-name">{{ volunteer.first_name }} {{ volunteer.last_name }}</h3>
+                    <p class="volunteer-skill">{{ volunteer.get_skills_display }}</p>
+                    <p class="volunteer-contact">{{ volunteer.email }}</p>
+                    <p class="volunteer-availability">Availability: {{ volunteer.availability }}</p>
+                    {% if volunteer.bio %}
+                    <p class="volunteer-bio">{{ volunteer.bio|truncatewords:20 }}</p>
+                    {% endif %}
+                    <a href="{% url 'volunteer_detail' volunteer.id %}" class="btn btn-small">View Profile</a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-content">
+                <p>Be the first to register as a volunteer!</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<script>
+$(document).ready(function() {
+    $('#volunteerForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = {
+            first_name: $('#firstName').val(),
+            last_name: $('#lastName').val(),
+            email: $('#volEmail').val(),
+            phone: $('#phone').val(),
+            skills: $('#skills').val(),
+            bio: $('#bio').val(),
+            availability: $('#availability').val(),
+        };
+
+        $.ajax({
+            type: 'POST',
+            url: '{% url "submit_volunteer" %}',
+            data: JSON.stringify(formData),
+            contentType: 'application/json',
+            success: function(response) {
+                $('#volunteerMessage').html('<p class="success">' + response.message + '</p>').fadeIn();
+                $('#volunteerForm')[0].reset();
+                setTimeout(() => $('#volunteerMessage').fadeOut(), 5000);
+            },
+            error: function(error) {
+                $('#volunteerMessage').html('<p class="error">Error: ' + error.responseJSON.message + '</p>').fadeIn();
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
